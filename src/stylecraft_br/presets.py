@@ -27,7 +27,7 @@ class Preset:
 ARROCHA = Preset(
     name="arrocha",
     title="Arrocha dançante",
-    bpm=140,
+    bpm=143,
     description="Arrocha dançante original: Main A leve (verso), Main B cheia "
                 "com metais (refrão), viradas AA/BB, intro e ending.",
     sections=[

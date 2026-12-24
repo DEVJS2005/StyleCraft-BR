@@ -49,9 +49,9 @@ class _Builder:
         voices = {  # canal: (bank_msb, bank_lsb, programa GM 0-idx, volume, pan)
             PERC: (127, 0, 0, 92, 64),    # kit padrão
             DRUM: (127, 0, 0, 108, 64),   # kit padrão
-            BASS: (0, 0, 32, 104, 64),    # Fingered Bass
-            KEYS: (0, 0, 4, 80, 50),      # Electric Piano
-            GTR: (0, 0, 24, 76, 78),      # Nylon Guitar
+            BASS: (0, 0, 33, 110, 64),    # Fingered Bass
+            KEYS: (0, 0, 0, 72, 50),      # Electric Piano
+            GTR: (0, 0, 25, 84, 78),      # Nylon Guitar
             PAD: (0, 0, 48, 0, 64),       # silencioso
             BR1: (0, 0, 61, 86, 58),      # Brass Section
             BR2: (0, 0, 56, 78, 72),      # Trumpet

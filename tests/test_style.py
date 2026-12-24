@@ -13,7 +13,7 @@ def test_arrocha_gera_e_valida():
     sty, midi = generate(PRESETS["arrocha"])
     ok, problems, info = validate(sty)
     assert ok, problems
-    assert info["bpm"] == 140
+    assert info["bpm"] == 143
     assert info["midi_type"] == 0
     assert "SFF1" in info["markers"] and "SInt" in info["markers"]
     assert info["casm"]["ctabs"] == 8
