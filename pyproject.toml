@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stylecraft-br"
+version = "0.1.0"
+description = "Cria ritmos .sty (SFF1) originais de ritmos brasileiros para Yamaha PSR-E483 e similares"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["mido>=1.3"]
+
+[project.scripts]
+stylecraft-br = "stylecraft_br.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
