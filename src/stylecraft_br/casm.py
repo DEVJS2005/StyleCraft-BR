@@ -11,13 +11,15 @@ PERC, DRUM, BASS, KEYS, GTR, PAD, BR1, BR2 = 8, 9, 10, 11, 12, 13, 14, 15
 
 
 def _ctab(src, name, ntr, ntt, high_key, lo, hi, rtr, drum=False):
+    # Formato Ctab SFF1 (27 bytes): canal fonte, nome 8, canal destino,
+    # editavel, note mute (0F FF = todas tocam), chord mute
+    # (07 FF FF FF FF = todos acordes tocam), raiz C, tipo Maj7,
+    # NTR, NTT, high key, limites, RTR, marcador final.
     d = bytes([src]) + name.encode().ljust(8, b" ")[:8] + bytes([src, 0])
-    d += bytes([0x0F, 0xFF, 0x07, 0xFF, 0xFF, 0xFF, 0xFF])
-    d += bytes([0, 2, 0, 0x7F])  # acorde-fonte: raiz C, tipo Maj7
-    for _ in range(3):
-        d += bytes([ntr, ntt, high_key, lo, hi, rtr])
-    d += bytes([0, 1, 0, 0x18, 49, 100, 0]) if drum else bytes([0, 0, 0, 0, 0x80, 0, 0])
-    assert len(d) == 47
+    d += bytes([0x0F, 0xFF])
+    d += bytes([0x07, 0xFF, 0xFF, 0xFF, 0xFF])
+    d += bytes([0, 2, ntr, ntt, high_key, lo, hi, rtr, 0])
+    assert len(d) == 27, len(d)
     return b"Ctab" + struct.pack(">I", len(d)) + d
 
 
@@ -30,12 +32,12 @@ def casm_bytes(section_names):
     ctabs = b"".join([
         _ctab(PERC, "Rhythm1", 0, 0x00, 11, 0, 127, 0, drum=True),
         _ctab(DRUM, "Rhythm2", 0, 0x00, 11, 0, 127, 0, drum=True),
-        _ctab(BASS, "Bass",    0, 0x82, 7, 28, 55, 3),
-        _ctab(KEYS, "Chord1",  1, 0x02, 11, 48, 84, 3),
-        _ctab(GTR,  "Chord2",  1, 0x02, 11, 36, 72, 3),
-        _ctab(PAD,  "Pad",     1, 0x02, 11, 48, 96, 1),
-        _ctab(BR1,  "Phrase1", 0, 0x01, 7, 55, 96, 3),
-        _ctab(BR2,  "Phrase2", 0, 0x01, 7, 48, 91, 3),
+        _ctab(BASS, "Bass",    0, 3, 7, 28, 55, 3),
+        _ctab(KEYS, "Chord1",  1, 2, 11, 48, 84, 3),
+        _ctab(GTR,  "Chord2",  1, 2, 11, 36, 72, 3),
+        _ctab(PAD,  "Pad",     1, 2, 11, 48, 96, 1),
+        _ctab(BR1,  "Phrase1", 0, 1, 7, 55, 96, 3),
+        _ctab(BR2,  "Phrase2", 0, 1, 7, 48, 91, 3),
     ])
     sdec = ",".join(section_names).encode()
     cseg = b"Sdec" + struct.pack(">I", len(sdec)) + sdec + ctabs
